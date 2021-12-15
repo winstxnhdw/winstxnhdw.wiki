@@ -1,0 +1,110 @@
+## Installing Essential Packages
+
+This step covers the installation of certain packages that may be useful for you.
+>If you know what you are doing, feel free to remove/add certain packages
+
+```bash
+# Replace intel-ucode with amd-ucode if you have a AMD processor
+$ pacstrap /mnt base base-devel linux linux-firmware neovim git grub efibootmgr os-prober ntfs-3g iwd dhcpcd intel-ucode
+```
+
+## System Configurations
+
+Before entering root, you should generate a fstab file.
+
+```bash
+genfstab -U /mnt >> /mnt/etc/fstab
+```
+
+>If this is your second time doing this installation, make sure you remove the fstab file before appending it again.
+>
+>```bash
+>rm /mnt/etc/fstab
+>```
+
+Now you can enter root.
+
+```bash
+arch-chroot /mnt
+```
+
+Within root, you should synchronise your clock with the following commands. First, you will have to find your city or region.
+
+> In my case, I did `timedatectl list-timezones | grep Singapore`, which returned `Asia/Singapore`.
+
+```bash
+# Find your region
+$ timedatectl list-timezones | grep <your-city>
+```
+
+Once you have found your region and city, you can proceed with the following.
+
+```bash
+# Link your region to the localtime file
+$ ln -sf /usr/share/zoneinfo/<your-region>/<your-city> /etc/localtime
+
+# Synchronise your system clock
+$ hwclock --systohc
+```
+
+Now you can also edit your locale files by using Neovim. Using Neovim, you should uncomment the encoding standard you would like to use. To use Neovim, press 'I' to begin editing, and once you are done, press 'esc' then ':wq' to save.
+
+```bash
+# Edit the file with Neovim
+$ nvim /etc/locale.gen
+
+---------------------------
+en_SG.UTF-8 UTF-8
+en_SG ISO-8859-1
+```
+
+After uncommenting the encoding standard, you can run the following command to generate the locale files.
+
+```bash
+# Generate locale
+$ locale-gen
+
+# Change the line depending on which line you uncommented
+$ echo "LANG=en_SG.UTF-8" >> /etc/locale.conf
+```
+
+You will also need to edit your host files. The name of your host is anything of your choice.
+
+```bash
+echo "<your-hostname>" >> /etc/hostname
+```
+
+You will now need to configure your hosts file with the following.
+
+```bash
+$ nvim /etc/hosts
+
+---------------------------------------------
+# Satic table lookup for hostnames.
+# See hosts(5) for details.
+127.0.0.1     localhost
+::1           localhost
+127.0.1.1     <host-name>.localdomain     <host-name>
+```
+
+It is also essential to add a password for your root, which you can do through shell.
+
+```bash
+passwd
+```
+
+You will also need to add a user.
+
+```bash
+$ useradd -mG wheel <your-username>
+$ passwd <your-username>
+```
+
+Now you need to give the user super user by editing the visudo file and uncommenting the first wheel group.
+
+```bash
+$ EDITOR=nvim visudo
+
+---------------------------------------------
+%wheel ALL=(ALL) ALL
+```
