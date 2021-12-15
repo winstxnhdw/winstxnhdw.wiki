@@ -1,0 +1,2 @@
+- [Home](./Home)
+- [Setting up Arch Linux](./Setting-up-Arch-Linux)
