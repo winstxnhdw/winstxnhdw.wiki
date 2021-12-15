@@ -51,7 +51,7 @@ $ yay -Syu ly
 $ sudo sytemctl enable ly.service
 ```
 
-## Install [fish](https://fishshell.com/)
+## Install a Shell
 
 `fish` is a smart and user-friendly command line shell for Linux.
 
