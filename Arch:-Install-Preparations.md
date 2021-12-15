@@ -44,3 +44,4 @@ $ reflector -c <your-country> -a 6 --sort rate --save /etc/pacman.d/mirrorlist
 
 # Synchronise your packages once more
 $ pacman -Syyy
+```
