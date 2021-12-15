@@ -102,11 +102,14 @@ passwd
 You will also need to add a user.
 
 ```bash
+# Add a user
 $ useradd -mG wheel <your-username>
+
+# Set a password for the user
 $ passwd <your-username>
 ```
 
-## Setup Root Privileges 
+## Setup Root Privileges
 
 Now you need to give the user super user by editing the visudo file and uncommenting the first wheel group.
 

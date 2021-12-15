@@ -133,6 +133,7 @@ yay -Syu bluez bluez-utils pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavuc
 ```
 
 ## Reboot
+
 ``` bash
 sudo reboot
 ```
