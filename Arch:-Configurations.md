@@ -8,7 +8,7 @@ This step covers the installation of certain packages that may be useful for you
 $ pacstrap /mnt base base-devel linux linux-firmware neovim git grub efibootmgr os-prober ntfs-3g iwd dhcpcd intel-ucode
 ```
 
-## System Configurations
+## Setup `fstab`
 
 Before entering root, you should generate a fstab file.
 
@@ -28,6 +28,8 @@ Now you can enter root.
 arch-chroot /mnt
 ```
 
+## Syncing your Timezone
+
 Within root, you should synchronise your clock with the following commands. First, you will have to find your city or region.
 
 > In my case, I did `timedatectl list-timezones | grep Singapore`, which returned `Asia/Singapore`.
@@ -46,6 +48,8 @@ $ ln -sf /usr/share/zoneinfo/<your-region>/<your-city> /etc/localtime
 # Synchronise your system clock
 $ hwclock --systohc
 ```
+
+## Setup Locale
 
 Now you can also edit your locale files by using Neovim. Using Neovim, you should uncomment the encoding standard you would like to use. To use Neovim, press 'I' to begin editing, and once you are done, press 'esc' then ':wq' to save.
 
@@ -67,6 +71,8 @@ $ locale-gen
 # Change the line depending on which line you uncommented
 $ echo "LANG=en_SG.UTF-8" >> /etc/locale.conf
 ```
+
+## Setup Host
 
 You will also need to edit your host files. The name of your host is anything of your choice.
 
@@ -99,6 +105,8 @@ You will also need to add a user.
 $ useradd -mG wheel <your-username>
 $ passwd <your-username>
 ```
+
+## Setup Root Privileges 
 
 Now you need to give the user super user by editing the visudo file and uncommenting the first wheel group.
 
