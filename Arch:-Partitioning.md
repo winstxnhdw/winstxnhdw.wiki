@@ -14,46 +14,31 @@ mkdir -p /mnt/boot
 
 You will also have to create a partition for Arch by using cfdisk.
 
-Access the partition manager
-
 ```bash
-cfdisk
-```
+# Access the partition manager
+$ cfdisk
 
-Make the file system
-
-```bash
-mkfs.ext4 /dev/type-your-partition-name
+# Make the file system
+$ mkfs.ext4 /dev/type-your-partition-name
 ```
 
 ## Mounting the Partitions
 
-Finally, we can mount the Arch partition.
+Finally, we can mount the partitions with the following commands.
 
 ```bash
-mount /dev/<arch-partition-name> /mnt
-```
+# Mount your Arch partition 
+$ mount /dev/<arch-partition-name> /mnt
 
-Create a directory for the EFI
+# Create a directory for the EFI
+$ mkdir /mnt/boot/efi
 
-```bash
-mkdir /mnt/boot/efi
-```
+# Mount your EFI partition
+$ mount /dev/<efi-partition-name> /mnt/boot/efi
 
-Mount the EFI partition
+# Create a directory for Windows 10
+$ mkdir /mnt/Win10
 
-```bash
-mount /dev/<efi-partition-name> /mnt/boot/efi
-```
-
-Create a directory for Windows 10
-
-```bash
-mkdir /mnt/Win10
-```
-
-Mount the Windows partition
-
-```bash
-mount /dev/<windows-partition-name> /mnt/Win10
+# Mount your Windows partition
+$ mount /dev/<windows-partition-name> /mnt/Win10
 ```
