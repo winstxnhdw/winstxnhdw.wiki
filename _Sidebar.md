@@ -1,2 +1,3 @@
 - [Home](./Home)
 - [Setting up Arch Linux](./Setting-up-Arch-Linux)
+  - [Preinstall Preparations](./Arch:-Preinstall-Preparations)
