@@ -4,6 +4,6 @@
   - [Install Preparations](./Arch:-Install-Preparations)
   - [Partitioning](./Arch:-Partitioning)
   - [Setup Configurations](./Arch:-Setup-Configurations)
-  - [Install a Graphics Driver](Arch:-Install-a-Graphics-Driver)
+  - [Install a Graphics Driver](./Arch:-Install-a-Graphics-Driver)
   - [Other Configurations](./Arch:-Other-Configurations)
   
