@@ -126,10 +126,16 @@ $ sudo vim /etc/bluetooth/main.conf
 AutoEnable=true
 ```
 
+## Fonts
+
+```bash
+yay -Syu ttf-fira-code nerd-fonts-fira-code adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts
+```
+
 ## Other Installations
 
 ```bash
-yay -Syu bluez bluez-utils pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger ttf-fira-code nerd-fonts-fira-code
+yay -Syu bluez bluez-utils pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger
 ```
 
 ## Reboot
