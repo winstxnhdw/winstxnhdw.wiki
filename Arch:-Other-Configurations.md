@@ -74,7 +74,7 @@ $ fish
 ## Install Bluetooth
 
 ```bash
-# Install bluez
+# Install BlueZ
 $ yay -Syu bluez bluez-utils
 
 # Autostart Bluetooth or reboot
