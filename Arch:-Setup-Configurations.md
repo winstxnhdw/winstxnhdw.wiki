@@ -147,9 +147,6 @@ $ systemctl enable iwd
 
 # Autostart dhcpcd on reboot
 $ systemctl enable dhcpcd.service
-
-# Autostart Bluetooth or reboot
-$ systemctl enable bluetooth.service
 ```
 
 If GRUB does not detect Windows, find out which of the steps you have missed.
