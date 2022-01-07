@@ -74,7 +74,11 @@ $ fish
 ## Install Bluetooth
 
 ```bash
-yay -Syu bluez bluez-utils
+# Install bluez
+$ yay -Syu bluez bluez-utils
+
+# Autostart Bluetooth or reboot
+$ systemctl enable bluetooth.service
 ```
 
 Enable and check if your bluetooth module is enabled.
