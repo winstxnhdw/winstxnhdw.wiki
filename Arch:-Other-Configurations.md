@@ -71,7 +71,11 @@ $ set -Ux SUDO_EDITOR nvim
 $ fish
 ```
 
-## Setup Bluetooth
+## Install Bluetooth
+
+```bash
+yay -Syu bluez bluez-utils
+```
 
 Enable and check if your bluetooth module is enabled.
 
@@ -135,7 +139,7 @@ yay -Syu ttf-fira-code nerd-fonts-fira-code adobe-source-han-sans-kr-fonts adobe
 ## Other Installations
 
 ```bash
-yay -Syu bluez bluez-utils pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger
+yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger
 ```
 
 ## Reboot
