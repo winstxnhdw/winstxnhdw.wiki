@@ -144,5 +144,5 @@ yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh
 ## Reboot
 
 ``` bash
-sudo reboot
+systemctl reboot
 ```
