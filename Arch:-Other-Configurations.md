@@ -23,10 +23,9 @@ $ ping google.com
 ## Install a AUR Helper
 
 ```bash
-# Git clone yay to access the AUR
-$ git clone https://aur.archlinux.org/yay.git
-$ cd yay
-$ makepkg -si
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
 ```
 
 
