@@ -27,20 +27,9 @@ To prevent any errors that may occur later, it is important to synchronise your 
 # Synchronise the time
 $ timedatectl set-ntp true
 
-# Synchronise your packages
-$ pacman -Syyy
-```
-
->I did not synchronise my packages, which caused many of the packages I installed to break.
-
-You will also be installing Reflector, which helps to setup the initial list of updated mirrors. This installation will not be carried forward to your Arch.
-
-```bash
-# Install Reflector
-$ pacman -S reflector
-
-# Setup Reflector
-$ reflector -c <your-country> -a 6 --sort rate --save /etc/pacman.d/mirrorlist
+# Pull the mirrorlist
+mirror_url='https://archlinux.org/mirrorlist/?country=SG&protocol=https&ip_version=4&use_mirror_status=on'
+curl -s $mirror_url | cut -c2- | sudo tee /etc/pacman.d/mirrorlist
 
 # Synchronise your packages once more
 $ pacman -Syyy
