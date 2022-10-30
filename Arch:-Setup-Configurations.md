@@ -161,3 +161,16 @@ $ umount -a
 # Reboot your computer
 $ reboot
 ```
+
+## Update your mirrors
+
+```bash
+# Connect to your access point
+$ iwctl station <device-name> connect <your-SSID>
+
+# Enter the passphrase if any and exit
+$ exit
+
+# Test your internet connection
+$ ping google.com
+```
