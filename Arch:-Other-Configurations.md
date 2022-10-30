@@ -2,7 +2,7 @@
 
 ```bash
 cd
-mkdir aur
+mkdir aur && cd aur
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
