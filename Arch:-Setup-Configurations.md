@@ -119,26 +119,6 @@ $ EDITOR=nvim visudo
 ---------------------------------------------
 %wheel ALL=(ALL:ALL) ALL
 ```
-
-## Installing Grub
-
-> Welcome to potentially the saddest part of this documentation.
-
-To install grub, you must run the following.
-
-```bash
-# Install Grub in the /boot folder
-$ grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB
-
-# Allow os-prober to search for other operating systems
-$ echo "GRUB_DISABLE_OS_PROBER=true" >> /etc/default/grub
-
-# Generate the configuration file
-$ grub-mkconfig -o /boot/grub/grub.cfg
-```
-
-> Now pray that GRUB detects Windows. Most people fail here.
-
 ## Activate Services
 
 ```bash
