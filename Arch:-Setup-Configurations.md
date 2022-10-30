@@ -165,6 +165,9 @@ $ reboot
 ## Update your mirrors
 
 ```bash
+# Allow iwd to receive IP addresses via DHCP
+$ echo "EnableNetworkConfiguration=True" >> /etc/iwd/main.conf
+
 # Connect to your access point
 $ iwctl station <device-name> connect <your-SSID>
 
