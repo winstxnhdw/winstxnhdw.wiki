@@ -117,7 +117,7 @@ Now you need to give the user super user by editing the visudo file and uncommen
 $ EDITOR=nvim visudo
 
 ---------------------------------------------
-%wheel ALL=(ALL) ALL
+%wheel ALL=(ALL:ALL) ALL
 ```
 
 ## Installing Grub
