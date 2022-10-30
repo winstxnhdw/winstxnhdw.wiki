@@ -168,9 +168,13 @@ $ reboot
 # Connect to your access point
 $ iwctl station <device-name> connect <your-SSID>
 
-# Enter the passphrase if any and exit
-$ exit
+# Synchronise the time
+$ timedatectl set-ntp true
 
-# Test your internet connection
-$ ping google.com
+# Pull the mirrorlist
+mirror_url='https://archlinux.org/mirrorlist/?country=SG&protocol=https&ip_version=4&use_mirror_status=on'
+curl -s $mirror_url | cut -c2- | sudo tee /etc/pacman.d/mirrorlist
+
+# Synchronise your packages once more
+$ pacman -Syyy
 ```
