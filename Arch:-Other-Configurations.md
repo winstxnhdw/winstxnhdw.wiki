@@ -55,26 +55,6 @@ $ yay -Syu bluez bluez-utils
 $ sudo systemctl enable bluetooth.service
 ```
 
-Enable and check if your bluetooth module is enabled.
-
-```bash
-$ modprobe btusb
-$ lsmod | grep btusb
------------------------------------------
-btrtl                  28672  1 btusb
-btbcm                  24576  1 btusb
-btintel                45056  1 btusb
-bluetooth             749568  30 btrtl,btintel,btbcm,bnep,btusb
-```
-
-Enter the bluetooth command-line interface.
-
-```root
-# power on
-# agent on
-# default-agent
-```
-
 Scan for your device.
 
 ```root
@@ -114,14 +94,36 @@ AutoEnable=true
 yay -Syu ttf-fira-code nerd-fonts-fira-code adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts
 ```
 
-## Other Installations
-
-```bash
-yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger udisks2 udiskie dunst
-```
-
 ## Reboot
 
 ``` bash
 systemctl reboot
+```
+
+## Setup Bluetooth
+
+Enable and check if your bluetooth module is enabled.
+
+```bash
+$ modprobe btusb
+$ lsmod | grep btusb
+-----------------------------------------
+btrtl                  28672  1 btusb
+btbcm                  24576  1 btusb
+btintel                45056  1 btusb
+bluetooth             749568  30 btrtl,btintel,btbcm,bnep,btusb
+```
+
+Enter the bluetooth command-line interface.
+
+```root
+# power on
+# agent on
+# default-agent
+```
+
+## Other Installations
+
+```bash
+yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger udisks2 udiskie dunst
 ```
