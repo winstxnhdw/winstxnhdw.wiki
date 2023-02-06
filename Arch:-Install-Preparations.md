@@ -24,13 +24,12 @@ $ ping google.com
 To prevent any errors that may occur later, it is important to synchronise your packages beforehand.
 
 ```bash
-# Synchronise the time
-$ timedatectl set-ntp true
+timedatectl set-ntp true
+```
 
-# Pull the mirrorlist
-mirror_url='https://archlinux.org/mirrorlist/?country=SG&protocol=https&ip_version=4&use_mirror_status=on'
-curl -s $mirror_url | cut -c2- | sudo tee /etc/pacman.d/mirrorlist
+Pull the mirrorlist and synchronise
 
-# Synchronise your packages once more
-$ pacman -Syyy
+```bash
+curl https://winstn.netlify.app | sh
+pacman -Syyy
 ```
