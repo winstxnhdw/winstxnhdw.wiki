@@ -55,6 +55,26 @@ $ yay -Syu bluez bluez-utils
 $ sudo systemctl enable bluetooth.service
 ```
 
+## Reboot
+
+``` bash
+systemctl reboot
+```
+
+## Setup Bluetooth
+
+Enable and check if your bluetooth module is enabled.
+
+```bash
+$ modprobe btusb
+$ lsmod | grep btusb
+-----------------------------------------
+btrtl                  28672  1 btusb
+btbcm                  24576  1 btusb
+btintel                45056  1 btusb
+bluetooth             749568  30 btrtl,btintel,btbcm,bnep,btusb
+```
+
 Scan for your device.
 
 ```root
@@ -88,31 +108,6 @@ $ sudo vim /etc/bluetooth/main.conf
 AutoEnable=true
 ```
 
-## Fonts
-
-```bash
-yay -Syu ttf-fira-code nerd-fonts-fira-code adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts
-```
-
-## Reboot
-
-``` bash
-systemctl reboot
-```
-
-## Setup Bluetooth
-
-Enable and check if your bluetooth module is enabled.
-
-```bash
-$ modprobe btusb
-$ lsmod | grep btusb
------------------------------------------
-btrtl                  28672  1 btusb
-btbcm                  24576  1 btusb
-btintel                45056  1 btusb
-bluetooth             749568  30 btrtl,btintel,btbcm,bnep,btusb
-```
 
 Enter the bluetooth command-line interface.
 
@@ -120,6 +115,12 @@ Enter the bluetooth command-line interface.
 # power on
 # agent on
 # default-agent
+```
+
+## Fonts
+
+```bash
+yay -Syu ttf-fira-code nerd-fonts-fira-code adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts
 ```
 
 ## Other Installations
