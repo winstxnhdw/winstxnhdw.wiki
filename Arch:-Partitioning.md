@@ -23,6 +23,7 @@ Make the ext4 file system
 
 ```bash
 mkfs.ext4 /dev/type-your-partition-name
+e2label /dev/type-your-partition-name "Arch Linux"
 ```
 
 ## Mounting the Partitions
