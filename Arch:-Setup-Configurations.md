@@ -46,7 +46,7 @@ Once you have found your region and city, you can proceed with the following.
 $ ln -sf /usr/share/zoneinfo/<your-region>/<your-city> /etc/localtime
 
 # Synchronise your system clock
-$ hwclock --systohc
+hwclock --systohc
 ```
 
 ## Setup Locale
@@ -55,7 +55,7 @@ Now you can also edit your locale files by using Neovim. Using Neovim, you shoul
 
 ```bash
 # Edit the file with Neovim
-$ nvim /etc/locale.gen
+nvim /etc/locale.gen
 
 ---------------------------
 en_SG.UTF-8 UTF-8
@@ -66,10 +66,10 @@ After uncommenting the encoding standard, you can run the following command to g
 
 ```bash
 # Generate locale
-$ locale-gen
+locale-gen
 
 # Change the line depending on which line you uncommented
-$ echo "LANG=en_SG.UTF-8" >> /etc/locale.conf
+echo "LANG=en_SG.UTF-8" >> /etc/locale.conf
 ```
 
 ## Setup Host
@@ -83,7 +83,7 @@ echo "<your-hostname>" >> /etc/hostname
 You will now need to configure your hosts file with the following.
 
 ```bash
-$ nvim /etc/hosts
+nvim /etc/hosts
 
 ---------------------------------------------
 # Satic table lookup for hostnames.
@@ -123,41 +123,38 @@ $ EDITOR=nvim visudo
 
 ```bash
 # Autostart NetworkManager on reboot
-$ systemctl enable iwd
+systemctl enable iwd
 
 # Autostart dhcpcd on reboot
-$ systemctl enable dhcpcd.service
+systemctl enable dhcpcd.service
 ```
 
 If GRUB does not detect Windows, find out which of the steps you have missed.
 
 ```bash
 # Exit root
-$ exit
-
-# Unmount everything, ignore the busy warnings
-$ umount -a
+exit
 
 # Reboot your computer
-$ reboot
+reboot
 ```
 
 ## Update your mirrors
 
 ```bash
 # Allow iwd to receive IP addresses via DHCP
-$ echo "EnableNetworkConfiguration=True" >> /etc/iwd/main.conf
+echo "EnableNetworkConfiguration=True" >> /etc/iwd/main.conf
 
 # Connect to your access point
-$ iwctl station <device-name> connect <your-SSID>
+iwctl station <device-name> connect <your-SSID>
 
 # Synchronise the time
-$ timedatectl set-ntp true
+timedatectl set-ntp true
 
 # Pull the mirrorlist
 mirror_url='https://archlinux.org/mirrorlist/?country=SG&protocol=https&ip_version=4&use_mirror_status=on'
 curl -s $mirror_url | cut -c2- | sudo tee /etc/pacman.d/mirrorlist
 
 # Synchronise your packages once more
-$ pacman -Syyy
+pacman -Syyy
 ```
