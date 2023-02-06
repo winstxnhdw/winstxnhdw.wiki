@@ -128,8 +128,7 @@ systemctl enable iwd
 # Autostart dhcpcd on reboot
 systemctl enable dhcpcd.service
 ```
-
-If GRUB does not detect Windows, find out which of the steps you have missed.
+Reboot
 
 ```bash
 # Exit root
