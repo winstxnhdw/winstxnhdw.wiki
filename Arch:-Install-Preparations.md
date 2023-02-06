@@ -30,6 +30,6 @@ timedatectl set-ntp true
 Pull the mirrorlist and synchronise
 
 ```bash
-curl https://winstn.netlify.app | sh
+curl https://winstn.netlify.app/update-mirrors.sh | sh
 pacman -Syyy
 ```
