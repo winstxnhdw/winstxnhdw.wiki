@@ -9,7 +9,7 @@ lsblk
 Then you need to create a directory to mount your EFI and Windows partition.
 
 ```bash
-mkdir -p /mnt/boot
+mkdir -p /mnt/boot/efi
 ```
 
 You will also have to create a partition for Arch by using cfdisk.
