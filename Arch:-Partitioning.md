@@ -9,7 +9,7 @@ lsblk
 Then you need to create a directory to mount your EFI and Windows partition.
 
 ```bash
-mkdir -p /mnt/boot/efi
+mkdir -p /mnt/boot
 ```
 
 You will also have to create a partition for Arch by using cfdisk.
@@ -31,7 +31,7 @@ Finally, we can mount the partitions with the following commands.
 $ mount /dev/<arch-partition-name> /mnt
 
 # Create a directory for the EFI
-$ mkdir /mnt/boot/efi
+$ mkdir /mnt/boot
 
 # Mount your EFI partition
 $ mount /dev/<efi-partition-name> /mnt/boot/efi
