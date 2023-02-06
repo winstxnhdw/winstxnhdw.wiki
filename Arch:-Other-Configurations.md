@@ -11,11 +11,11 @@ makepkg -si
 
 ## Install a Window Manager
 
-Here, we install i3-gaps and other packages that will help with setting up i3.
+Here, we install i3 and other packages that will help with setting up i3.
 
 ```bash
 # Install i3-gaps and other relevant packages
-$ yay -Syu xorg i3-gaps alacritty dmenu
+$ yay -Syu xorg i3 alacritty dmenu
 ```
 
 ## Install a Display Manager
