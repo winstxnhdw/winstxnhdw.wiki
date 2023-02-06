@@ -140,8 +140,9 @@ reboot
 
 ## Update your mirrors
 
+Allow `iwd` to receive IP addresses via DHCP
+
 ```bash
-# Allow iwd to receive IP addresses via DHCP
 su
 echo "EnableNetworkConfiguration=True" >> /etc/iwd/main.conf
 exit
