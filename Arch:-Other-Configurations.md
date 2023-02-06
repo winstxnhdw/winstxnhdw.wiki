@@ -126,5 +126,5 @@ yay -Syu adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-sou
 ## Other Installations
 
 ```bash
-yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger udisks2 udiskie dunst
+yay -Syu pulseaudio pulseaudio-alsa pulseaudio-bluetooth pavucontrol polybar feh flameshot picom pfetch ranger udisks2 udiskie dunst starship
 ```
