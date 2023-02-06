@@ -5,7 +5,7 @@ This step covers the installation of certain packages that may be useful for you
 
 ```bash
 # Replace intel-ucode with amd-ucode if you have a AMD processor
-$ pacstrap -K /mnt base base-devel linux linux-firmware neovim git refind iwd dhcpcd intel-ucode
+pacstrap -K /mnt base base-devel linux linux-firmware neovim git refind iwd dhcpcd intel-ucode
 ```
 
 ## Setup `fstab`
