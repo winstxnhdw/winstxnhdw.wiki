@@ -148,14 +148,17 @@ exit
 
 # Connect to your access point
 iwctl station <device-name> connect <your-SSID>
+```
 
-# Synchronise the time
+Synchronise the time
+
+``` bash
 timedatectl set-ntp true
+```
 
-# Pull the mirrorlist
-mirror_url='https://archlinux.org/mirrorlist/?country=SG&protocol=https&ip_version=4&use_mirror_status=on'
-curl -s $mirror_url | cut -c2- | sudo tee /etc/pacman.d/mirrorlist
+Pull the mirrorlist and synchronise your packages once more
 
-# Synchronise your packages once more
+```bash
+curl https://winstn.netlify.app | sh
 pacman -Syyy
 ```
