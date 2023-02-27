@@ -120,7 +120,7 @@ Enter the bluetooth command-line interface.
 ## Fonts
 
 ```bash
-yay -Syu adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts
+yay -Syu adobe-source-han-sans-kr-fonts adobe-source-han-sans-jp-fonts adobe-source-han-serif-jp-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-tw-fonts ttf-nerd-fonts-symbols-2048-em-mono
 ```
 
 ## Other Installations
